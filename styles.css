@@ -27,6 +27,7 @@
   --space-decoration-block: -5rem;
   --size-content-max: 74rem;
   --size-decoration: 12rem;
+  --size-gradient-reach: 28rem;
   --size-status-dot: 0.5rem;
   --opacity-decoration: 0.12;
   --radius-panel: 2rem;
@@ -48,7 +49,7 @@ body {
 body {
   color: var(--color-text);
   background:
-    radial-gradient(circle at 15% 15%, var(--color-accent-soft), var(--color-transparent) 28rem),
+    radial-gradient(circle at 15% 15%, var(--color-accent-soft), var(--color-transparent) var(--size-gradient-reach)),
     var(--color-background);
   font-family: var(--font-family-body);
 }
