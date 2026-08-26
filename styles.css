@@ -1,0 +1,174 @@
+/* ------------------------------------------------------------------
+   Design tokens
+   ------------------------------------------------------------------ */
+:root {
+  /* color */
+  --color-background: #f5f1e8;
+  --color-surface: rgba(255, 253, 248, 0.78);
+  --color-text: #1d2a24;
+  --color-text-muted: #637069;
+  --color-accent: #db5f3b;
+  --color-accent-soft: #f4c6ae;
+  --color-border: rgba(29, 42, 36, 0.1);
+  --color-transparent: transparent;
+
+  /* typography */
+  --font-family-body: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-display: Georgia, "Times New Roman", serif;
+  --text-size-label: 0.75rem;
+  --text-size-body: clamp(1rem, 2vw, 1.2rem);
+  --text-size-display: clamp(4rem, 15vw, 9.5rem);
+  --text-weight-regular: 400;
+  --text-weight-medium: 600;
+  --text-line-body: 1.65;
+  --text-line-display: 0.88;
+  --text-tracking-label: 0.14em;
+  --text-tracking-display: -0.055em;
+
+  /* spacing */
+  --space-page: clamp(1.25rem, 5vw, 4rem);
+  --space-panel: clamp(2rem, 7vw, 6rem);
+  --space-stack-sm: 1rem;
+  --space-stack-md: 1.75rem;
+  --space-inline: 0.75rem;
+  --space-decoration-inline: -4rem;
+  --space-decoration-block: -5rem;
+
+  /* radius */
+  --radius-panel: 2rem;
+  --radius-pill: 999px;
+
+  /* shadow */
+  --shadow-panel: 0 2rem 6rem rgba(69, 52, 38, 0.12);
+
+  /* border */
+  --border-width-subtle: 1px;
+
+  /* size */
+  --size-content-max: 74rem;
+  --size-decoration: 12rem;
+  --size-gradient-reach: 28rem;
+  --size-status-dot: 0.5rem;
+
+  /* opacity */
+  --opacity-decoration: 0.12;
+}
+
+/* ------------------------------------------------------------------
+   Reset
+   ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* ------------------------------------------------------------------
+   Landing hero
+   ------------------------------------------------------------------ */
+.landing-hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--space-page);
+  background-color: var(--color-background);
+  background-image:
+    radial-gradient(
+      var(--size-gradient-reach) var(--size-gradient-reach) at 12% 18%,
+      var(--color-accent-soft),
+      var(--color-transparent)
+    ),
+    radial-gradient(
+      var(--size-gradient-reach) var(--size-gradient-reach) at 88% 82%,
+      var(--color-accent-soft),
+      var(--color-transparent)
+    );
+  color: var(--color-text);
+  font-family: var(--font-family-body);
+  font-weight: var(--text-weight-regular);
+  line-height: var(--text-line-body);
+}
+
+.landing-hero__decoration {
+  position: absolute;
+  width: var(--size-decoration);
+  height: var(--size-decoration);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  opacity: var(--opacity-decoration);
+}
+
+.landing-hero__decoration--start {
+  inset-block-start: var(--space-decoration-block);
+  inset-inline-start: var(--space-decoration-inline);
+}
+
+.landing-hero__decoration--end {
+  inset-block-end: var(--space-decoration-block);
+  inset-inline-end: var(--space-decoration-inline);
+}
+
+.landing-hero__panel {
+  position: relative;
+  width: 100%;
+  max-width: var(--size-content-max);
+  padding: var(--space-panel);
+  border: var(--border-width-subtle) solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+}
+
+.landing-hero__eyebrow {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: var(--text-size-label);
+  font-weight: var(--text-weight-medium);
+  letter-spacing: var(--text-tracking-label);
+  text-transform: uppercase;
+}
+
+.landing-hero__greeting {
+  margin: var(--space-stack-sm) 0 0;
+  font-family: var(--font-family-display);
+  font-size: var(--text-size-display);
+  font-weight: var(--text-weight-regular);
+  line-height: var(--text-line-display);
+  letter-spacing: var(--text-tracking-display);
+}
+
+.landing-hero__message {
+  margin: var(--space-stack-md) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-size-body);
+  line-height: var(--text-line-body);
+}
+
+.landing-hero__status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-inline);
+  margin: var(--space-stack-md) 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-size-label);
+  font-weight: var(--text-weight-medium);
+  letter-spacing: var(--text-tracking-label);
+  text-transform: uppercase;
+}
+
+.landing-hero__status-dot {
+  width: var(--size-status-dot);
+  height: var(--size-status-dot);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+}
